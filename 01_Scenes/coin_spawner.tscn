@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://fmrpuhw3p3xx"]
+
+[ext_resource type="Script" uid="uid://c4s4jedtv1b7m" path="res://02_Scripts/coin_spawner.gd" id="1_8eb31"]
+
+[node name="Coin_Spawner" type="Node"]
+script = ExtResource("1_8eb31")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

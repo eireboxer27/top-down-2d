@@ -1,0 +1,12 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://balsmk2cf5hlu"]
+
+[resource]
+bg_color = Color(0.27450982, 0.25882354, 0.36862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 16
+expand_margin_left = 4.0
+shadow_size = 1
+shadow_offset = Vector2(2, 2)

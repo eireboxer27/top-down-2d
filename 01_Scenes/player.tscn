@@ -1,0 +1,144 @@
+[gd_scene load_steps=16 format=3 uid="uid://gtxtuohwtw3f"]
+
+[ext_resource type="Script" uid="uid://cilj44hi5kj86" path="res://02_Scripts/player_character.gd" id="1_sjmji"]
+[ext_resource type="Material" uid="uid://bq0lm3hbj4ine" path="res://03_Art/partical_material.tres" id="2_vb50u"]
+[ext_resource type="Texture2D" uid="uid://5bb6t4iuvj44" path="res://03_Art/partical_texture.tres" id="3_dawkc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvndn"]
+radius = 6.0
+
+[sub_resource type="Curve" id="Curve_opfl6"]
+_data = [Vector2(0.0022271723, 0.011433125), 0.0, 0.0, 0, 0, Vector2(0.10022271, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jujuu"]
+curve = SubResource("Curve_opfl6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_opfl6"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 1.5
+emission_ring_inner_radius = 3.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 8.0
+angular_velocity_min = -50.000015
+angular_velocity_max = 49.99998
+orbit_velocity_min = -0.09999991
+orbit_velocity_max = 0.1000001
+gravity = Vector3(0, 0, 0)
+color = Color(1, 0.8216794, 0.44153193, 1)
+alpha_curve = SubResource("CurveTexture_jujuu")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jujuu"]
+
+[sub_resource type="Gradient" id="Gradient_opfl6"]
+offsets = PackedFloat32Array(0, 0.1509434, 0.58, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 0.93333334, 0.8, 1, 1, 0.82718843, 0.46146005, 1, 1, 0.8666667, 0.40392157, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jujuu"]
+gradient = SubResource("Gradient_opfl6")
+width = 14
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_sjmji"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mif4a"]
+gradient = SubResource("Gradient_sjmji")
+width = 192
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="Curve_sjmji"]
+_data = [Vector2(0, 0.014884949), 0.0, 0.0, 0, 0, Vector2(0.043333337, 1), 0.0, 0.0, 0, 0, Vector2(0.5233334, 0.85926926), -0.8293057, -0.8293057, 0, 0, Vector2(0.61, 0.14681995), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_sjmji"]
+curve = SubResource("Curve_sjmji")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vb50u"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 6.0
+emission_ring_inner_radius = 5.0
+emission_ring_cone_angle = 90.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+gravity = Vector3(0, 0, 0)
+color = Color(0, 0.81085, 0.8326025, 1)
+alpha_curve = SubResource("CurveTexture_sjmji")
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+z_index = 1
+motion_mode = 1
+script = ExtResource("1_sjmji")
+acceleration = 15.0
+boost_speed = 400
+light_energy = 2.0
+max_light_energy = 2.0
+light_falloff_speed = 0.1
+darkess_falloff_speed = 2.0
+light_scale = 2.0
+max_light_scale = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_rvndn")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+texture_filter = 1
+material = ExtResource("2_vb50u")
+amount = 1000
+amount_ratio = 0.01
+texture = ExtResource("3_dawkc")
+lifetime = 1.5
+randomness = 0.2
+fixed_fps = 60
+interpolate = false
+fract_delta = false
+process_material = SubResource("ParticleProcessMaterial_opfl6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_jujuu")
+texture = SubResource("GradientTexture2D_jujuu")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.99999946, 0.9268367, 0.78051585, 1)
+energy = 0.5
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_mif4a")
+
+[node name="TimerBoost" type="Timer" parent="."]
+
+[node name="InLightGPUParticles2D" type="GPUParticles2D" parent="."]
+material = ExtResource("2_vb50u")
+emitting = false
+amount = 300
+texture = ExtResource("3_dawkc")
+lifetime = 2.0
+randomness = 0.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_vb50u")
+
+[connection signal="timeout" from="TimerBoost" to="." method="_on_timer_boost_timeout"]

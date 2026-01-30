@@ -1,0 +1,115 @@
+[gd_scene load_steps=14 format=3 uid="uid://dq4m52kwx8m2g"]
+
+[ext_resource type="Script" uid="uid://cehnldyf2wmj6" path="res://02_Scripts/light_detector.gd" id="1_kc8ix"]
+[ext_resource type="Material" uid="uid://bq0lm3hbj4ine" path="res://03_Art/partical_material.tres" id="2_a2ylj"]
+[ext_resource type="Texture2D" uid="uid://5bb6t4iuvj44" path="res://03_Art/partical_texture.tres" id="3_0nryy"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kc8ix"]
+
+[sub_resource type="Gradient" id="Gradient_puo30"]
+offsets = PackedFloat32Array(0, 0.3710692, 0.7830189, 1)
+colors = PackedColorArray(0.27450982, 0.25882354, 0.36862746, 1, 0.06866224, 0.47491187, 0.51609397, 1, 0, 0.7254902, 0.74509805, 1, 0.4790069, 0.6462549, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kc8ix"]
+gradient = SubResource("Gradient_puo30")
+width = 14
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gjsq3"]
+radius = 7.0
+
+[sub_resource type="Gradient" id="Gradient_a2ylj"]
+offsets = PackedFloat32Array(0, 0.17295597, 0.6666667)
+colors = PackedColorArray(1, 1, 1, 1, 0.8819366, 0.8819366, 0.88193655, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0nryy"]
+gradient = SubResource("Gradient_a2ylj")
+width = 192
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="Curve_a2ylj"]
+_data = [Vector2(0, 0.014884949), 0.0, 0.0, 0, 0, Vector2(0.043333337, 1), 0.0, 0.0, 0, 0, Vector2(0.5233334, 0.85926926), -0.8293057, -0.8293057, 0, 0, Vector2(0.61, 0.14681995), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_a2ylj"]
+curve = SubResource("Curve_a2ylj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a2ylj"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 0.0
+emission_ring_inner_radius = 0.5
+emission_ring_cone_angle = 90.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 15.0
+initial_velocity_max = 40.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+gravity = Vector3(0, 0, 0)
+color = Color(0, 0.81085, 0.8326025, 1)
+alpha_curve = SubResource("CurveTexture_a2ylj")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a2ylj"]
+radius = 25.0
+
+[node name="Light_Detector" type="Node2D" groups=["Light"]]
+script = ExtResource("1_kc8ix")
+light_falloff_speed = 0.2
+light_scale = 2.0
+flash_light_energy = 5.0
+flash_light_falloff = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_kc8ix")
+texture = SubResource("GradientTexture2D_kc8ix")
+
+[node name="PlayerDetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea"]
+shape = SubResource("CircleShape2D_gjsq3")
+debug_color = Color(0.91351163, 0.2070969, 0.5246394, 0.41960785)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(0.5, 0.5)
+enabled = false
+color = Color(0, 0.7254902, 0.74509805, 1)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_0nryy")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+material = ExtResource("2_a2ylj")
+emitting = false
+amount = 50
+texture = ExtResource("3_0nryy")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_a2ylj")
+
+[node name="LightDetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightDetectionArea"]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_a2ylj")
+debug_color = Color(0.903702, 0.2355054, 0.50602925, 0.41960785)
+
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
+[connection signal="body_entered" from="LightDetectionArea" to="." method="_on_light_detection_area_body_entered"]
+[connection signal="body_exited" from="LightDetectionArea" to="." method="_on_light_detection_area_body_exited"]

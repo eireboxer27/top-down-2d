@@ -1,0 +1,47 @@
+[gd_resource type="Theme" format=3 uid="uid://m8fy4qr3grfm"]
+
+[ext_resource type="FontFile" uid="uid://bg7at18lad00r" path="res://04_UI/Kenney Pixel Square.ttf" id="1_uxa5m"]
+[ext_resource type="StyleBox" uid="uid://balsmk2cf5hlu" path="res://03_Art/ButtonStyleBox.tres" id="2_e4g1q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i284p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxa5m"]
+bg_color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 2
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e4g1q"]
+bg_color = Color(0.9137255, 0.9019608, 0.4392157, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 2
+anti_aliasing = false
+
+[resource]
+Button/colors/font_color = Color(0.91239345, 0.9020031, 0.43784994, 1)
+Button/colors/font_hover_color = Color(0, 0.7254902, 0.74509805, 1)
+Button/fonts/font = ExtResource("1_uxa5m")
+Button/styles/focus = SubResource("StyleBoxEmpty_i284p")
+Button/styles/hover = ExtResource("2_e4g1q")
+Button/styles/hover_pressed = ExtResource("2_e4g1q")
+Button/styles/normal = ExtResource("2_e4g1q")
+Button/styles/pressed = ExtResource("2_e4g1q")
+Label/colors/font_color = Color(0.27450982, 0.25882354, 0.36862746, 1)
+Label/colors/font_outline_color = Color(1, 0.4117647, 0.4509804, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 2
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Label/constants/shadow_outline_size = 2
+Label/fonts/font = ExtResource("1_uxa5m")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_uxa5m")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_e4g1q")

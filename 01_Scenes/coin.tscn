@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmum1v1gawyb6"]
+
+[ext_resource type="Script" uid="uid://4o62wfltjgbi" path="res://02_Scripts/coin.gd" id="1_bypfn"]
+[ext_resource type="Material" uid="uid://bq0lm3hbj4ine" path="res://03_Art/partical_material.tres" id="2_0awsc"]
+[ext_resource type="Texture2D" uid="uid://5bb6t4iuvj44" path="res://03_Art/partical_texture.tres" id="3_1md16"]
+
+[sub_resource type="Gradient" id="Gradient_r7cct"]
+offsets = PackedFloat32Array(0, 0.6289308, 1)
+colors = PackedColorArray(0.45362133, 0.3344582, 0, 1, 1, 0.85430324, 0.5540669, 1, 1, 0.85490197, 0.5529412, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bypfn"]
+gradient = SubResource("Gradient_r7cct")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.97008544, 0.50427353)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r7cct"]
+radius = 5.0
+
+[sub_resource type="Curve" id="Curve_0mjij"]
+_data = [Vector2(0, 0.014884949), 0.0, 0.0, 0, 0, Vector2(0.043333337, 1), 0.0, 0.0, 0, 0, Vector2(0.5233334, 0.85926926), -0.8293057, -0.8293057, 0, 0, Vector2(0.61, 0.14681995), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_0nryy"]
+curve = SubResource("Curve_0mjij")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lb6dp"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 0.0
+emission_ring_inner_radius = 0.5
+emission_ring_cone_angle = 90.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+gravity = Vector3(0, 0, 0)
+color = Color(0.45490196, 0.33333334, 0, 1)
+alpha_curve = SubResource("CurveTexture_0nryy")
+
+[node name="Coin" type="Node2D" groups=["PickUps"]]
+script = ExtResource("1_bypfn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_bypfn")
+
+[node name="PlayerCollisionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollisionArea"]
+shape = SubResource("CircleShape2D_r7cct")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+material = ExtResource("2_0awsc")
+emitting = false
+amount = 150
+texture = ExtResource("3_1md16")
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_lb6dp")
+
+[connection signal="body_entered" from="PlayerCollisionArea" to="." method="_on_player_collision_area_body_entered"]

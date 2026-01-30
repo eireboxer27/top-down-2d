@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cnelryowxm7m2"]
+
+[ext_resource type="Script" uid="uid://d1stjhsenukfw" path="res://02_Scripts/mainmenu.gd" id="1_ojm2e"]
+[ext_resource type="Theme" uid="uid://m8fy4qr3grfm" path="res://03_Art/GameTheme.tres" id="2_vwuw8"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_i284p"]
+
+[sub_resource type="Gradient" id="Gradient_5i0bl"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i284p"]
+gradient = SubResource("Gradient_5i0bl")
+width = 192
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="MAINMENU" type="Node" unique_id=2135960621]
+script = ExtResource("1_ojm2e")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1905698648]
+offset_right = 400.0
+offset_bottom = 240.0
+color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" parent="." unique_id=670446597]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_i284p")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_vwuw8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1644410399]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1216257940]
+texture_filter = 1
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 32
+text = "FREE THE LIGHT"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Control/VBoxContainer" unique_id=1825470327]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 12
+text = "Collect Coins
+Activate lights and stay in the light to heal
+Avoid Darkness"
+horizontal_alignment = 1
+
+[node name="Start_Button" type="Button" parent="Control/VBoxContainer" unique_id=1792106351]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "START"
+autowrap_trim_flags = 192
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=503361074]
+position = Vector2(111.999985, 119.999985)
+scale = Vector2(1.5, 1.4166666)
+color = Color(0.99999946, 0.9268367, 0.78051585, 1)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_i284p")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=2057584412]
+position = Vector2(272, 120)
+scale = Vector2(1.5, 1.4166667)
+color = Color(0, 0.9254902, 0.78039217, 1)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_i284p")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=685084379]
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Control/VBoxContainer/Start_Button" to="." method="_on_start_button_pressed"]
